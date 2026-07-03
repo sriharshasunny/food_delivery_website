@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Default Orange Theme */
+  --theme-400: 251 146 60;
+  --theme-500: 249 115 22;
+  --theme-600: 234 88 12;
+  --theme-900: 124 45 18;
+}
+
+/* AI Picks Page - Ocean & Deep Space Theme */
+.theme-ocean {
+  --theme-400: 34 211 238; /* cyan-400 */
+  --theme-500: 6 182 212;  /* cyan-500 */
+  --theme-600: 13 148 136; /* teal-500 */
+  --theme-900: 8 51 68;    /* deep cyan-900 */
+  --bg-deep: 2 4 10;        /* #02040a */
+  --glass-bg: rgba(10, 10, 20, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Clean component-level HUD styling used instead of global overrides */
+
+.theme-ocean .text-gray-900, 
+.theme-ocean .text-gray-800,
+.theme-ocean .text-gray-700 {
+  color: #f8fafc !important; /* slate-50 */
+}
+
+.theme-ocean .bg-gradient-to-r.from-orange-400 {
+  background-image: linear-gradient(to right, var(--tw-gradient-stops)) !important;
+  --tw-gradient-from: #06b6d4 !important; /* cyan-500 */
+  --tw-gradient-to: #6366f1 !important;   /* indigo-500 */
+  --tw-gradient-stops: var(--tw-gradient-from), #14b8a6, var(--tw-gradient-to) !important;
+}
+
+@keyframes nebula-flow {
+  0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+  33% { transform: scale(1.1) translate(2%, 2%); opacity: 0.5; }
+  66% { transform: scale(0.9) translate(-1%, 3%); opacity: 0.4; }
+  100% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+}
+
+.theme-ocean .nebula-purple {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+}
+
+.theme-ocean .nebula-cyan {
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+}
+
+
+
+body {
+  background-color: #f8fafc;
+  /* slate-50 */
+  color: #0f172a;
+}
+
+@layer utilities {
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Custom Scrollbar for Dark Glassmorphism */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    transition: background 0.2s ease;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  /* Fade In Down for Sticky Transitions */
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-down {
+    animation: fadeInDown 0.2s ease-out forwards;
+  }
+
+  .animate-gradient-x {
+    background-size: 200% 200%;
+    animation: gradient-x 3s ease infinite;
+  }
+
+  @keyframes gradient-x {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Nebula Flow Animation */
+  @keyframes nebula-flow {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+    50% { transform: scale(1.1) translate(-2%, 2%); opacity: 0.5; }
+    100% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+  }
+
+  .premium-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 15px rgba(34, 211, 238, 0.5);
+  }
+
+
+
+  /* GPU Acceleration & Smoothness */
+  .gpu-accelerated {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Force hardware acceleration on key scrolling elements */
+  .scroll-container {
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Font Rendering */
+  .optimize-legibility {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+/* Lenis Smooth Scroll Base CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
